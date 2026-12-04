@@ -9,7 +9,13 @@ def _add_coastlines(
       edgecolor = "black",
       facecolor = "none",
             fov = None,
-    gshhgLevels = frozenset([1, 5, 6]),
+    gshhgLevels = frozenset(
+        [
+            1,
+            5,
+            6,
+        ]
+    ),
        gshhgRes = "i",
       linestyle = "solid",
       linewidth = 0.5,

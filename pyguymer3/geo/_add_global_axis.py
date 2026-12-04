@@ -10,7 +10,13 @@ def _add_global_axis(
             add_gridlines = True,
      coastlines_edgecolor = "black",
      coastlines_facecolor = "none",
-        coastlines_levels = frozenset([1, 5, 6]),
+        coastlines_levels = frozenset(
+        [
+            1,
+            5,
+            6,
+        ]
+    ),
      coastlines_linestyle = "solid",
      coastlines_linewidth = 0.5,
     coastlines_resolution = "i",
