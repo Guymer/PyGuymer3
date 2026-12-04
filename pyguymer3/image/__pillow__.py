@@ -96,7 +96,10 @@ class pillowCachedDict(dict):
                 # Open compressed file ...
                 with gzip.open(fName, mode = "rb") as gzObj:
                     # Open image ...
-                    with PIL.Image.open(gzObj) as iObj:
+                    with PIL.Image.open(
+                        gzObj,
+                        mode = "r",
+                    ) as iObj:
                         # Loop over attributes ...
                         for attr in dir(iObj):
                             # Skip attributes which are private ...
@@ -120,7 +123,10 @@ class pillowCachedDict(dict):
                                 ans[attr] = value
             else:
                 # Open image ...
-                with PIL.Image.open(fName) as iObj:
+                with PIL.Image.open(
+                    fName,
+                    mode = "r",
+                ) as iObj:
                     # Loop over attributes ...
                     for attr in dir(iObj):
                         # Skip attributes which are private ...

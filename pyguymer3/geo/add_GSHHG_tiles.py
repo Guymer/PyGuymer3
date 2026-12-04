@@ -231,7 +231,10 @@ def add_GSHHG_tiles(
                 tName = f"{dataPath}/png/missingTile.png"
             if debug:
                 print(f"  Adding \"{tName}\" to merged tile ...")
-            with PIL.Image.open(tName) as iObj:
+            with PIL.Image.open(
+                tName,
+                mode = "r",
+            ) as iObj:
                 mergedTile.paste(
                     iObj.convert("RGB"),
                     (

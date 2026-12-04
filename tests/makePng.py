@@ -127,7 +127,10 @@ if __name__ == "__main__":
             )
             assert resp, "failed to download example \"photo\""
             with io.BytesIO(resp) as bObj:
-                with PIL.Image.open(bObj) as iObj:
+                with PIL.Image.open(
+                    bObj,
+                    mode = "r",
+                ) as iObj:
                     img = iObj.convert("RGB")
         img.thumbnail(
             (nx, ny),
@@ -171,7 +174,10 @@ if __name__ == "__main__":
              )
             assert resp, "failed to download example \"testcard\""
             with io.BytesIO(resp) as bObj:
-                with PIL.Image.open(bObj) as iObj:
+                with PIL.Image.open(
+                    bObj,
+                    mode = "r",
+                ) as iObj:
                     img = iObj.convert("RGB")
         img.thumbnail(
             (nx, ny),

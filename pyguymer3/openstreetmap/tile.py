@@ -194,7 +194,10 @@ def tile(
     # **************************************************************************
 
     # Open image as RGB (even if it is paletted) ...
-    with PIL.Image.open(png) as imageObj:
+    with PIL.Image.open(
+        png,
+        mode = "r",
+    ) as imageObj:
         image = imageObj.convert("RGB")
 
     # **************************************************************************

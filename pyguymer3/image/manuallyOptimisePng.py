@@ -83,7 +83,10 @@ def manuallyOptimisePng(
     # **************************************************************************
 
     # Open image and make arrays ...
-    with PIL.Image.open(pName) as iObj:
+    with PIL.Image.open(
+        pName,
+        mode = "r",
+    ) as iObj:
         match iObj.mode:
             case "L":
                 arrUint8 = numpy.array(iObj).reshape((iObj.height, iObj.width, 1))

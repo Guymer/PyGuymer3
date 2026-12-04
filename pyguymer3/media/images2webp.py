@@ -84,7 +84,10 @@ def images2webp(
         match img:
             case str():
                 # Open image as RGB (even if it is paletted) ...
-                with PIL.Image.open(img) as iObj:
+                with PIL.Image.open(
+                    img,
+                    mode = "r",
+                ) as iObj:
                     tmpImg = iObj.convert("RGB")
 
                 # Check if the user wants to scale the image down to fit within
