@@ -173,7 +173,7 @@ if __name__ == "__main__":
     ratios = numpy.fromfile(
         f"{dName}/fencePosts.bin",
         dtype = numpy.float64,
-    ).reshape(len(lats), len(lons))
+    ).reshape((len(lats), len(lons)))
 
     # Save array as PNG (scaled from -1% to +1% of the correct answer) ...
     pyguymer3.image.save_array_as_image(
@@ -244,7 +244,7 @@ if __name__ == "__main__":
     ratios = numpy.fromfile(
         f"{dName}/fencePanels.bin",
         dtype = numpy.float64,
-    ).reshape(len(lats), len(lons))
+    ).reshape((len(lats), len(lons)))
 
     # Save array as PNG (scaled from -1% to +1% of the correct answer) ...
     pyguymer3.image.save_array_as_image(

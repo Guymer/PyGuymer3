@@ -164,7 +164,7 @@ if __name__ == "__main__":
                     tile = numpy.frombuffer(
                         fObj.read(bins[j + i * 4]),
                         dtype = numpy.int16,
-                    ).reshape(nrows, ncols)                                     # [m]
+                    ).reshape((nrows, ncols))                                   # [m]
 
                     # Fill map ...
                     elev[iy:iy + tile.shape[0], ix:ix + tile.shape[1]] = tile[:, :] # [m]
@@ -195,7 +195,7 @@ if __name__ == "__main__":
         arr = numpy.fromfile(
             bName,
             dtype = numpy.float32,
-        ).reshape(ny, nx, 1)                                                    # [m]
+        ).reshape((ny, nx, 1))                                                  # [m]
         numpy.place(arr, arr < 0.0, 0.0)                                        # [m]
         if maxElev > arr.max():
             print("  Stopping as the maximum elevation has been reached.")
@@ -223,7 +223,7 @@ if __name__ == "__main__":
                 shrunkenArr = numpy.fromfile(
                     f'{bName.removesuffix(".bin")}_{shrinkFactor:d}x.bin',
                     dtype = numpy.float32,
-                ).reshape(ny // shrinkFactor, nx // shrinkFactor, 1)            # [m]
+                ).reshape((ny // shrinkFactor, nx // shrinkFactor, 1))          # [m]
                 numpy.place(shrunkenArr, shrunkenArr < 0.0, 0.0)                # [m]
             else:
                 # Create shrunken data ...

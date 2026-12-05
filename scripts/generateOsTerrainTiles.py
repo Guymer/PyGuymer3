@@ -187,7 +187,7 @@ if __name__ == "__main__":
         arr = numpy.fromfile(
             bName,
             dtype = numpy.float32,
-        ).reshape(ny, nx, 1)                                                    # [m]
+        ).reshape((ny, nx, 1))                                                  # [m]
         numpy.place(arr, arr < 0.0, 0.0)                                        # [m]
         if maxElev > arr.max():
             print("  Stopping as the maximum elevation has been reached.")
@@ -215,7 +215,7 @@ if __name__ == "__main__":
                 shrunkenArr = numpy.fromfile(
                     f'{bName.removesuffix(".bin")}_{shrinkFactor:d}x.bin',
                     dtype = numpy.float32,
-                ).reshape(ny // shrinkFactor, nx // shrinkFactor, 1)            # [m]
+                ).reshape((ny // shrinkFactor, nx // shrinkFactor, 1))          # [m]
                 numpy.place(shrunkenArr, shrunkenArr < 0.0, 0.0)                # [m]
             else:
                 # Create shrunken data ...

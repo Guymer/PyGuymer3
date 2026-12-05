@@ -213,7 +213,7 @@ if __name__ == "__main__":
                     tile = numpy.frombuffer(
                         fObj.read(bins[j + i * 4]),
                         dtype = numpy.int16,
-                    ).reshape(nrows, ncols)                                     # [m]
+                    ).reshape((nrows, ncols))                                   # [m]
 
                     # Fill map ...
                     elev[iy:iy + tile.shape[0], ix:ix + tile.shape[1]] = tile[:, :] # [m]
@@ -237,7 +237,7 @@ if __name__ == "__main__":
     arr = numpy.fromfile(
         bName,
         dtype = numpy.float32,
-    ).reshape(ny, nx)                                                           # [m]
+    ).reshape((ny, nx))                                                         # [m]
     numpy.place(arr, arr < 0.0, 0.0)                                            # [m]
 
     # Loop over maximum elevations ...
@@ -301,7 +301,7 @@ if __name__ == "__main__":
                 shrunkenArr = numpy.fromfile(
                     f'{bName.removesuffix(".bin")}_{shrinkFactor:d}x.bin',
                     dtype = numpy.float32,
-                ).reshape(ny // shrinkFactor, nx // shrinkFactor)               # [m]
+                ).reshape((ny // shrinkFactor, nx // shrinkFactor))             # [m]
                 numpy.place(shrunkenArr, shrunkenArr < 0.0, 0.0)                # [m]
             else:
                 # Create shrunken data ...
@@ -403,7 +403,7 @@ if __name__ == "__main__":
                 print("      Converting PIL image in to NumPy array ...")
 
                 # Convert PIL image to NumPy array ...
-                imgArr = numpy.array(img).reshape(ny // shrinkFactor, nx // shrinkFactor, 3)
+                imgArr = numpy.array(img).reshape((ny // shrinkFactor, nx // shrinkFactor, 3))
                 del img
 
                 # **************************************************************
@@ -599,7 +599,7 @@ if __name__ == "__main__":
             print("      Converting PIL image in to NumPy array ...")
 
             # Convert PIL image to NumPy array ...
-            imgArr = numpy.array(img).reshape(ny, nx, 3)
+            imgArr = numpy.array(img).reshape((ny, nx, 3))
             del img
 
             # ******************************************************************

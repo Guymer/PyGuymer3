@@ -89,12 +89,12 @@ def manuallyOptimisePng(
     ) as iObj:
         match iObj.mode:
             case "L":
-                arrUint8 = numpy.array(iObj).reshape(iObj.height, iObj.width, 1)
+                arrUint8 = numpy.array(iObj).reshape((iObj.height, iObj.width, 1))
                 palUint8 = None
             case "P":
-                arrUint8 = numpy.array(iObj).reshape(iObj.height, iObj.width, 1)
+                arrUint8 = numpy.array(iObj).reshape((iObj.height, iObj.width, 1))
                 palUint8 = numpy.frombuffer(iObj.palette.tobytes(), dtype = numpy.uint8)
-                palUint8 = palUint8.reshape(palUint8.size // 3, 3)
+                palUint8 = palUint8.reshape((palUint8.size // 3, 3))
             case "RGB":
                 arrUint8 = numpy.array(iObj)
                 palUint8 = None
