@@ -403,7 +403,7 @@ if __name__ == "__main__":
                 print("      Converting PIL image in to NumPy array ...")
 
                 # Convert PIL image to NumPy array ...
-                imgArr = numpy.array(img).reshape((ny // shrinkFactor, nx // shrinkFactor, 3))
+                imgArr = numpy.array(img).reshape(ny // shrinkFactor, nx // shrinkFactor, 3)
                 del img
 
                 # **************************************************************
@@ -599,7 +599,7 @@ if __name__ == "__main__":
             print("      Converting PIL image in to NumPy array ...")
 
             # Convert PIL image to NumPy array ...
-            imgArr = numpy.array(img).reshape((ny, nx, 3))
+            imgArr = numpy.array(img).reshape(ny, nx, 3)
             del img
 
             # ******************************************************************

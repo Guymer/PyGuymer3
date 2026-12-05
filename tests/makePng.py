@@ -95,7 +95,7 @@ if __name__ == "__main__":
     arrMandelbrot = numpy.fromfile(
         f"{dName}/mandelbrot.bin",
         dtype = numpy.uint8,
-    ).reshape((ny, nx))
+    ).reshape(ny, nx)
 
     # Make a crude image of the example "mandelbrot" without any compression or
     # metadata ...
@@ -148,7 +148,7 @@ if __name__ == "__main__":
     arrPhoto = numpy.fromfile(
         f"{dName}/photo.bin",
         dtype = numpy.uint8,
-    ).reshape((ny, 782, 3))
+    ).reshape(ny, 782, 3)
 
     # Make a crude image of the example "photo" without any compression or
     # metadata ...
@@ -195,7 +195,7 @@ if __name__ == "__main__":
     arrTestcard = numpy.fromfile(
         f"{dName}/testcard.bin",
         dtype = numpy.uint8,
-    ).reshape((ny, 1365, 3))
+    ).reshape(ny, 1365, 3)
 
     # Make a crude image of the example "testcard" without any compression or
     # metadata ...
@@ -259,7 +259,7 @@ if __name__ == "__main__":
         with open(f"{dName}/mandelbrot-greyscale.png", mode = "wb") as fObj:
             fObj.write(
                 pyguymer3.image.makePng(
-                    arrG.reshape((ny, nx, 1)),
+                    arrG.reshape(ny, nx, 1),
                          debug = args.debug,
                         levels = levels,
                      memLevels = memLevels,
@@ -275,7 +275,7 @@ if __name__ == "__main__":
         with open(f"{dName}/mandelbrot-paletted.png", mode = "wb") as fObj:
             fObj.write(
                 pyguymer3.image.makePng(
-                    arrG.reshape((ny, nx, 1)),
+                    arrG.reshape(ny, nx, 1),
                          debug = args.debug,
                         levels = levels,
                      memLevels = memLevels,

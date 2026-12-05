@@ -213,7 +213,7 @@ if __name__ == "__main__":
             print("    Converting PIL image in to NumPy array ...")
 
             # Convert PIL image to NumPy array ...
-            imgArr = numpy.array(img).reshape((ny, nx, 1))
+            imgArr = numpy.array(img).reshape(ny, nx, 1)
             del img
 
             # ******************************************************************
