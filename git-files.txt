@@ -1,5 +1,6 @@
 .coverage.ini
 .editorconfig
+.fortitude.toml
 .github/FUNDING.yml
 .github/workflows/coverage.yaml
 .github/workflows/gmake.yaml
