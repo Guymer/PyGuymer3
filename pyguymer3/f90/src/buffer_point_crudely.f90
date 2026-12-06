@@ -2,7 +2,7 @@ SUBROUTINE buffer_point_crudely(lon1, lat1, dist, nang, ring)
     !f2py threadsafe
 
     ! Import standard modules ...
-    USE ISO_C_BINDING
+    USE, INTRINSIC :: ISO_C_BINDING
 
     ! Import my modules ...
     USE mod_safe, ONLY: sub_calc_loc_from_loc_and_bearing_and_dist
@@ -10,11 +10,11 @@ SUBROUTINE buffer_point_crudely(lon1, lat1, dist, nang, ring)
     IMPLICIT NONE
 
     ! Declare inputs/outputs ...
-    INTEGER(kind = C_LONG_LONG), INTENT(in)                                     :: nang
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: dist
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: lat1
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: lon1
-    REAL(kind = C_DOUBLE), DIMENSION(nang, 2), INTENT(out)                      :: ring
+    INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: nang
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: dist
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: lat1
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: lon1
+    REAL(kind = C_DOUBLE), DIMENSION(nang, 2), INTENT(OUT)                      :: ring
 
     ! Declare internal variables ...
     INTEGER(kind = C_LONG_LONG)                                                 :: iang

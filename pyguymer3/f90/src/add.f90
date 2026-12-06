@@ -2,14 +2,14 @@ PURE SUBROUTINE add(a, b, c)
     !f2py threadsafe
 
     ! Import standard modules ...
-    USE ISO_C_BINDING
+    USE, INTRINSIC :: ISO_C_BINDING
 
     IMPLICIT NONE
 
     ! Declare inputs/outputs ...
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: a
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: b
-    REAL(kind = C_DOUBLE), INTENT(out)                                          :: c
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: a
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: b
+    REAL(kind = C_DOUBLE), INTENT(OUT)                                          :: c
 
     ! Add them together ...
     c = a + b

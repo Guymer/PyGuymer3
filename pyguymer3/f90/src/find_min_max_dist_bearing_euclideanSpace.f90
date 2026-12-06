@@ -17,8 +17,8 @@ SUBROUTINE find_min_max_dist_bearing_euclideanSpace(                            
     !f2py threadsafe
 
     ! Import standard modules ...
-    USE ISO_C_BINDING
-    USE ISO_FORTRAN_ENV
+    USE, INTRINSIC :: ISO_C_BINDING
+    USE, INTRINSIC :: ISO_FORTRAN_ENV
 
     ! Import my modules ...
     USE mod_safe, ONLY: sub_find_min_max_dist_bearing_euclideanSpace
@@ -26,22 +26,22 @@ SUBROUTINE find_min_max_dist_bearing_euclideanSpace(                            
     IMPLICIT NONE
 
     ! Declare input variables/outputs ...
-    INTEGER(kind = C_LONG_LONG), INTENT(in)                                     :: n
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: midLon
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: midLat
-    REAL(kind = C_DOUBLE), DIMENSION(n), INTENT(in)                             :: lons
-    REAL(kind = C_DOUBLE), DIMENSION(n), INTENT(in)                             :: lats
-    REAL(kind = C_DOUBLE), INTENT(out)                                          :: bestAng
+    INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: n
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: midLon
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: midLat
+    REAL(kind = C_DOUBLE), DIMENSION(n), INTENT(IN)                             :: lons
+    REAL(kind = C_DOUBLE), DIMENSION(n), INTENT(IN)                             :: lats
+    REAL(kind = C_DOUBLE), INTENT(OUT)                                          :: bestAng
 
     ! Declare optional input variables/outputs ...
-    LOGICAL, INTENT(in)                                                         :: debug
-    INTEGER(kind = C_LONG_LONG), INTENT(in)                                     :: nAng
-    INTEGER(kind = C_LONG_LONG), INTENT(in)                                     :: nAngIter
-    INTEGER(kind = C_LONG_LONG), INTENT(in)                                     :: nDistIter
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: angConv
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: angHalfRange
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: dist
-    REAL(kind = C_DOUBLE), INTENT(in)                                           :: startAng
+    LOGICAL, INTENT(IN)                                                         :: debug
+    INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: nAng
+    INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: nAngIter
+    INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: nDistIter
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: angConv
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: angHalfRange
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: dist
+    REAL(kind = C_DOUBLE), INTENT(IN)                                           :: startAng
 
     ! **************************************************************************
 

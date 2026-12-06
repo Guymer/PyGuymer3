@@ -1,6 +1,22 @@
 MODULE funcs
     IMPLICIT NONE
 
+    PRIVATE
+
+    PUBLIC
+
+    PUBLIC add,                                                                 &
+        buffer_point_crudely,                                                   &
+        buffer_points_crudely,                                                  &
+        find_middle_of_locs_euclideanBox,                                       &
+        find_middle_of_locs_euclideanCircle,                                    &
+        find_middle_of_locs_geodesicBox,                                        &
+        find_middle_of_locs_geodesicCircle,                                     &
+        find_min_max_dist_bearing_euclideanSpace,                               &
+        find_min_max_dist_bearing_geodesicSpace,                                &
+        max_dist_euclideanSpace,                                                &
+        max_dist_geodesicSpace
+
     CONTAINS
 
     ! Include functions and subroutines ...

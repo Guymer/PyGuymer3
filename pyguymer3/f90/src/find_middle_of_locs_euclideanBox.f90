@@ -9,7 +9,7 @@ SUBROUTINE find_middle_of_locs_euclideanBox(                                    
     !f2py threadsafe
 
     ! Import standard modules ...
-    USE ISO_C_BINDING
+    USE, INTRINSIC :: ISO_C_BINDING
 
     ! Import my modules ...
     USE mod_safe, ONLY: sub_find_middle_of_locs_euclideanBox
@@ -17,12 +17,12 @@ SUBROUTINE find_middle_of_locs_euclideanBox(                                    
     IMPLICIT NONE
 
     ! Declare input variables/outputs ...
-    INTEGER(kind = C_LONG_LONG), INTENT(in)                                     :: n
-    REAL(kind = C_DOUBLE), DIMENSION(n), INTENT(in)                             :: lons
-    REAL(kind = C_DOUBLE), DIMENSION(n), INTENT(in)                             :: lats
-    REAL(kind = C_DOUBLE), INTENT(out)                                          :: midLon
-    REAL(kind = C_DOUBLE), INTENT(out)                                          :: midLat
-    REAL(kind = C_DOUBLE), INTENT(out)                                          :: maxDist
+    INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: n
+    REAL(kind = C_DOUBLE), DIMENSION(n), INTENT(IN)                             :: lons
+    REAL(kind = C_DOUBLE), DIMENSION(n), INTENT(IN)                             :: lats
+    REAL(kind = C_DOUBLE), INTENT(OUT)                                          :: midLon
+    REAL(kind = C_DOUBLE), INTENT(OUT)                                          :: midLat
+    REAL(kind = C_DOUBLE), INTENT(OUT)                                          :: maxDist
 
     ! **************************************************************************
 
