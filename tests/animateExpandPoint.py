@@ -179,6 +179,24 @@ if __name__ == "__main__":
     lon = -1.0                                                                  # [°]
     lat = 50.5                                                                  # [°]
 
+    # Create short-hand ...
+    pnt = shapely.geometry.point.Point(lon, lat)
+
+    # Calculate field-of-view ...
+    fov2 = pyguymer3.geo.buffer(
+        pnt,
+        0.25 * pyguymer3.CIRCUMFERENCE_OF_EARTH,
+                debug = args.debug,
+                  eps = args.eps,
+                 fill = +1.0,                                                   # NOTE: Need to fill in the result to
+            fillSpace = "EuclideanSpace",                                       #       undo the ".simplify(tol)" in
+        keepInteriors = False,                                                  #       "buffer_CoordinateSequence()".
+                 nAng = 361,
+                nIter = args.nIter,
+                 simp = -1.0,
+                  tol = args.tol,
+    )
+
     # Configure functions ...
     fill = 1.0                                                                  # [°]
     fillSpace = "EuclideanSpace"
@@ -210,9 +228,6 @@ if __name__ == "__main__":
             if not args.quiet:
                 print(f" > Making \"{jname}\" and \"{fname}\" ...")
 
-            # Create short-hand ...
-            pnt = shapely.geometry.point.Point(lon, lat)
-
             # Check that the user wants to make plots ...
             if not args.dontMakePlots:
                 # Create figure ...
@@ -241,21 +256,6 @@ if __name__ == "__main__":
                     ax1,
                       debug = args.debug,
                     subName = "large1024px",                # NOTE: Reduce size to make test quicker.
-                )
-
-                # Calculate field-of-view ...
-                fov2 = pyguymer3.geo.buffer(
-                    pnt,
-                    0.25 * pyguymer3.CIRCUMFERENCE_OF_EARTH,
-                            debug = args.debug,
-                              eps = args.eps,
-                             fill = +1.0,                                       # NOTE: Need to fill in the result to
-                        fillSpace = "EuclideanSpace",                           #       undo the ".simplify(tol)" in
-                    keepInteriors = False,                                      #       "buffer_CoordinateSequence()".
-                             nAng = 361,
-                            nIter = args.nIter,
-                             simp = -1.0,
-                              tol = args.tol,
                 )
 
                 # Create axis ...
