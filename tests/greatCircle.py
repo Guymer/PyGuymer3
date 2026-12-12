@@ -169,6 +169,7 @@ if __name__ == "__main__":
                          add_gridlines = True,
                                  debug = args.debug,
                                    eps = args.eps,
+                                   fov = pyguymer3.EARTH,
                                  nIter = None,
                                    tol = args.tol,
                 )
