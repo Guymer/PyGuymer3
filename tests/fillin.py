@@ -190,6 +190,9 @@ if __name__ == "__main__":
             if not args.quiet:
                 print(f" > Making \"{jname1}\", \"{jname2}\" and \"{fname}\" ...")
 
+            # Create short-hand ...
+            pnt = shapely.geometry.point.Point(ring[0][0], ring[1][1])
+
             # Check that the user wants to make plots ...
             if not args.dontMakePlots:
                 # Create figure ...
@@ -205,6 +208,7 @@ if __name__ == "__main__":
                      add_gridlines = True,
                              debug = args.debug,
                                eps = args.eps,
+                               fov = pyguymer3.EARTH,
                              index = 1,
                              ncols = 2,
                              nIter = args.nIter,
@@ -219,6 +223,21 @@ if __name__ == "__main__":
                     subName = "large1024px",                # NOTE: Reduce size to make test quicker.
                 )
 
+                # Calculate field-of-view ...
+                fov2 = pyguymer3.geo.buffer(
+                    pnt,
+                    0.25 * pyguymer3.CIRCUMFERENCE_OF_EARTH,
+                             debug = args.debug,
+                               eps = args.eps,
+                              fill = +1.0,                                      # NOTE: Need to fill in the result to
+                         fillSpace = "EuclideanSpace",                          #       undo the ".simplify(tol)" in
+                     keepInteriors = False,                                     #       "buffer_CoordinateSequence()".
+                              nAng = 361,
+                             nIter = args.nIter,
+                              simp = -1.0,
+                               tol = args.tol,
+                )
+
                 # Create axis ...
                 ax2 = pyguymer3.geo.add_axis(
                     fg,
@@ -226,6 +245,7 @@ if __name__ == "__main__":
                      add_gridlines = True,
                              debug = args.debug,
                                eps = args.eps,
+                               fov = fov2,
                              index = 2,
                                lat = ring[1][1],
                                lon = ring[0][0],
