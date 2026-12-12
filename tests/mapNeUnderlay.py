@@ -145,13 +145,15 @@ if __name__ == "__main__":
             fov = pyguymer3.geo.buffer(
                 shapely.geometry.point.Point(lon, lat),
                 dist,
-                debug = args.debug,
-                  eps = args.eps,
-                 fill = -1.0,
-                 nAng = 361,
-                nIter = args.nIter,
-                 simp = -1.0,
-                  tol = args.tol,
+                        debug = args.debug,
+                          eps = args.eps,
+                         fill = +1.0,                                           # NOTE: Need to fill in the result to
+                    fillSpace = "EuclideanSpace",                               #       undo the ".simplify(tol)" in
+                keepInteriors = False,                                          #       "buffer_CoordinateSequence()".
+                         nAng = 361,
+                        nIter = args.nIter,
+                         simp = -1.0,
+                          tol = args.tol,
             )
             pyguymer3.geo.check(fov)
         else:
