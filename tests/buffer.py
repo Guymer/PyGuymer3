@@ -222,15 +222,15 @@ if __name__ == "__main__":
                 fov2 = pyguymer3.geo.buffer(
                     pnt,
                     0.25 * pyguymer3.CIRCUMFERENCE_OF_EARTH,
-                             debug = args.debug,
-                               eps = args.eps,
-                              fill = +1.0,                                      # NOTE: Need to fill in the result to
-                         fillSpace = "EuclideanSpace",                          #       undo the ".simplify(tol)" in
-                     keepInteriors = False,                                     #       "buffer_CoordinateSequence()".
-                              nAng = 361,
-                             nIter = args.nIter,
-                              simp = -1.0,
-                               tol = args.tol,
+                            debug = args.debug,
+                              eps = args.eps,
+                             fill = +1.0,                                       # NOTE: Need to fill in the result to
+                        fillSpace = "EuclideanSpace",                           #       undo the ".simplify(tol)" in
+                    keepInteriors = False,                                      #       "buffer_CoordinateSequence()".
+                             nAng = 361,
+                            nIter = args.nIter,
+                             simp = -1.0,
+                              tol = args.tol,
                 )
 
                 # Create axis ...
