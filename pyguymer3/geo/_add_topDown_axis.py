@@ -224,7 +224,7 @@ def _add_topDown_axis(
             gridlines_int = 1                                                   # [°]
 
     # Create a Point ...
-    point1 = shapely.geometry.point.Point(lon, lat)
+    pnt = shapely.geometry.point.Point(lon, lat)
 
     # Check where the axis should be created ...
     # NOTE: See https://scitools.org.uk/cartopy/docs/latest/reference/projections.html
@@ -233,8 +233,8 @@ def _add_topDown_axis(
         ax = fg.add_subplot(
             gs,
             projection = cartopy.crs.AzimuthalEquidistant(
-                central_longitude = point1.x,
-                 central_latitude = point1.y,
+                central_longitude = pnt.x,
+                 central_latitude = pnt.y,
                             globe = WGS84,
             ),
         )
@@ -245,8 +245,8 @@ def _add_topDown_axis(
             ncols,
             index,
             projection = cartopy.crs.AzimuthalEquidistant(
-                central_longitude = point1.x,
-                 central_latitude = point1.y,
+                central_longitude = pnt.x,
+                 central_latitude = pnt.y,
                             globe = WGS84,
             ),
         )
@@ -254,8 +254,8 @@ def _add_topDown_axis(
         # Create AzimuthalEquidistant axis ...
         ax = fg.add_subplot(
             projection = cartopy.crs.AzimuthalEquidistant(
-                central_longitude = point1.x,
-                 central_latitude = point1.y,
+                central_longitude = pnt.x,
+                 central_latitude = pnt.y,
                             globe = WGS84,
             ),
         )
@@ -265,29 +265,30 @@ def _add_topDown_axis(
         # Configure axis ...
         ax.set_global()
     else:
-        # Buffer the Point ...
-        polygon1 = buffer(
-            point1,
-            dist,
-            attemptFortran = attemptFortran,
-                     debug = debug,
-                       eps = eps,
-                      fill = +1.0,                                              # NOTE: Need to fill in the result to
-                 fillSpace = "EuclideanSpace",                                  #       undo the ".simplify(tol)" in
-             keepInteriors = False,                                             #       "buffer_CoordinateSequence()".
-                      nAng = 361,
-                     nIter = nIter,
-                    prefix = prefix,
-                  ramLimit = ramLimit,
-                      simp = -1.0,
-                       tol = tol,
-        )
+        # Buffer the Point (if required) ...
+        if fov is None:
+            fov = buffer(
+                pnt,
+                dist,
+                attemptFortran = attemptFortran,
+                         debug = debug,
+                           eps = eps,
+                          fill = +1.0,                                          # NOTE: Need to fill in the result to
+                     fillSpace = "EuclideanSpace",                              #       undo the ".simplify(tol)" in
+                 keepInteriors = False,                                         #       "buffer_CoordinateSequence()".
+                          nAng = 361,
+                         nIter = nIter,
+                        prefix = prefix,
+                      ramLimit = ramLimit,
+                          simp = -1.0,
+                           tol = tol,
+            )
 
         # Set extent ...
         _, _ = _set_axis_boundary(
             ax,
-            point1,
-            polygon1,
+            pnt,
+            fov,
             dist,
               eps = eps,
             nIter = nIter,
@@ -298,7 +299,7 @@ def _add_topDown_axis(
         if debug:
             # Draw the circle ...
             ax.add_geometries(
-                [polygon1],
+                [fov],
                 GEODETIC,
                 edgecolor = (0.0, 0.0, 1.0, 1.0),
                 facecolor = (0.0, 0.0, 1.0, 0.5),
