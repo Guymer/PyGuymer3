@@ -167,14 +167,37 @@ def add_axis(
     .. [1] PyGuymer3, https://github.com/Guymer/PyGuymer3
     """
 
+    # Import standard modules ...
+    import warnings
+
     # Import sub-functions ...
     from ._add_global_axis import _add_global_axis
     from ._add_topDown_axis import _add_topDown_axis
+    from .._consts import MAXIMUM_VINCENTY
 
     # **************************************************************************
 
     # Check what projection should be used ...
     if lon is not None and lat is not None:
+        # Check if a field-of-view was not specified ...
+        if fov is None:
+            # Create short-hand ...
+            huge = bool(dist > 0.5 * MAXIMUM_VINCENTY)
+
+            # Check if the field-of-view is too large ...
+            if huge:
+                # Warn the user ...
+                warnings.warn(
+                    "you did not pass a field-of-view; you should calculate \"fov = pyguymer3.geo.buffer(shapely.geometry.point.Point(lon, lat), 0.25 * pyguymer3.CIRCUMFERENCE_OF_EARTH, …)\" and then pass \"pyguymer3.geo.add_axis(…, fov = fov, …)\" in future",
+                    category = warnings.FutureWarning,
+                )
+            else:
+                # Warn the user ...
+                warnings.warn(
+                    "you did not pass a field-of-view; you should calculate \"fov = pyguymer3.geo.buffer(shapely.geometry.point.Point(lon, lat), dist, …)\" and then pass \"pyguymer3.geo.add_axis(…, fov = fov, …)\" in future",
+                    category = warnings.FutureWarning,
+                )
+
         # Return answer ...
         return _add_topDown_axis(
             fg,
@@ -210,6 +233,14 @@ def add_axis(
                          ramLimit = ramLimit,
                            repair = repair,
                               tol = tol,
+        )
+
+    # Check if a field-of-view was not specified ...
+    if fov is None:
+        # Warn the user ...
+        warnings.warn(
+            "you did not pass a field-of-view; you should pass \"pyguymer3.geo.add_axis(…, fov = pyguymer3.EARTH, …)\" in future",
+            category = warnings.FutureWarning,
         )
 
     # Return answer ...
