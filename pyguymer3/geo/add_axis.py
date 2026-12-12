@@ -189,13 +189,13 @@ def add_axis(
                 # Warn the user ...
                 warnings.warn(
                     "you did not pass a field-of-view; you should calculate \"fov = pyguymer3.geo.buffer(shapely.geometry.point.Point(lon, lat), 0.25 * pyguymer3.CIRCUMFERENCE_OF_EARTH, …)\" and then pass \"pyguymer3.geo.add_axis(…, fov = fov, …)\" in future",
-                    category = warnings.FutureWarning,
+                    category = FutureWarning,
                 )
             else:
                 # Warn the user ...
                 warnings.warn(
                     "you did not pass a field-of-view; you should calculate \"fov = pyguymer3.geo.buffer(shapely.geometry.point.Point(lon, lat), dist, …)\" and then pass \"pyguymer3.geo.add_axis(…, fov = fov, …)\" in future",
-                    category = warnings.FutureWarning,
+                    category = FutureWarning,
                 )
 
         # Return answer ...
@@ -240,7 +240,7 @@ def add_axis(
         # Warn the user ...
         warnings.warn(
             "you did not pass a field-of-view; you should pass \"pyguymer3.geo.add_axis(…, fov = pyguymer3.EARTH, …)\" in future",
-            category = warnings.FutureWarning,
+            category = FutureWarning,
         )
 
     # Return answer ...
