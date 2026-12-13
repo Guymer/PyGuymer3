@@ -217,7 +217,9 @@ if __name__ == "__main__":
     # **************************************************************************
 
     # Create figure ...
-    fg = matplotlib.pyplot.figure(figsize = (12.8, 7.2))
+    fg = matplotlib.pyplot.figure(
+        figsize = (12.8, 7.2),
+    )
 
     # Create axis ...
     ax = fg.add_subplot()
