@@ -222,6 +222,7 @@ class ffprobeCachedDict(dict):
                 json.dump(
                     ans,
                     gzObj,
+                       allow_nan = False,
                          default = lambda x: f"un-serializable object ({repr(type(x))})",
                     ensure_ascii = False,
                        sort_keys = True,
