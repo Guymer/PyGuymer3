@@ -125,10 +125,15 @@ class MyTestCase(unittest.TestCase):
             xmlElem,
             debug = self.debug,
         )
-        with open("feed.json", mode = "wt", encoding = "utf-8") as fObj:
+        with open(
+            "feed.json",
+            encoding = "utf-8",
+                mode = "wt",
+        ) as fObj:
             json.dump(
                 pyDict,
                 fObj,
+                   allow_nan = False,
                 ensure_ascii = False,
                       indent = 4,
                    sort_keys = True,

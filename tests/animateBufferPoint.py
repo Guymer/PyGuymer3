@@ -342,11 +342,16 @@ if __name__ == "__main__":
                 #       Fortunately, if you have no shame, then you can load and
                 #       then dump the string again, see:
                 #         * https://stackoverflow.com/a/29066406
-                with open(jname, mode = "wt", encoding = "utf-8") as fObj:
+                with open(
+                    jname,
+                    encoding = "utf-8",
+                        mode = "wt",
+                ) as fObj:
                     json.dump(
                         json.loads(
                             geojson.dumps(
                                 buff,
+                                   allow_nan = False,
                                 ensure_ascii = False,
                                       indent = 4,
                                    sort_keys = True,
@@ -354,6 +359,7 @@ if __name__ == "__main__":
                             parse_float = lambda x: round(float(x), 4),         # NOTE: 0.0001° is approximately 11.1 m.
                         ),
                         fObj,
+                           allow_nan = False,
                         ensure_ascii = False,
                               indent = 4,
                            sort_keys = True,

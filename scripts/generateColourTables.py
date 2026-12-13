@@ -193,10 +193,15 @@ if __name__ == "__main__":
     # **************************************************************************
 
     # Save colour maps ...
-    with open(f"{args.absPathToRepo}/pyguymer3/data/json/colourTables.json", mode = "wt", encoding = "utf-8") as fObj:
+    with open(
+        f"{args.absPathToRepo}/pyguymer3/data/json/colourTables.json",
+        encoding = "utf-8",
+            mode = "wt",
+    ) as fObj:
         json.dump(
             colourTables,
             fObj,
+               allow_nan = False,
             ensure_ascii = False,
                   indent = 4,
                sort_keys = True,

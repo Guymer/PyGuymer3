@@ -362,10 +362,15 @@ if __name__ == "__main__":
     }
 
     # Save database ...
-    with open(f"{dName}/comparison.json", mode = "wt", encoding = "utf-8") as fObj:
+    with open(
+        f"{dName}/comparison.json",
+        encoding = "utf-8",
+            mode = "wt",
+    ) as fObj:
         json.dump(
             db,
             fObj,
+               allow_nan = False,
             ensure_ascii = False,
                   indent = 4,
                sort_keys = True,
