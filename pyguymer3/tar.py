@@ -68,7 +68,11 @@ def tar(
         tmpName = f"{tname}/fnames.txt"
 
         # Make list of files to archive ...
-        with open(tmpName, mode = "wt", encoding = "utf-8") as fObj:
+        with open(
+            tmpName,
+            encoding = "utf-8",
+                mode = "wt",
+        ) as fObj:
             for fname in fnames:
                 fObj.write(f"{fname}\n")
 

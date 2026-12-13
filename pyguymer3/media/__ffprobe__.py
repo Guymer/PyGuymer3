@@ -218,7 +218,12 @@ class ffprobeCachedDict(dict):
                 print(f"Saving \"{cacheFile}\" to populate self[\"{key}\"] in future ...")
 
             # Save the answer ...
-            with gzip.open(cacheFile, compresslevel = 9, encoding = "utf-8", mode = "wt") as gzObj:
+            with gzip.open(
+                cacheFile,
+                compresslevel = 9,
+                     encoding = "utf-8",
+                         mode = "wt",
+            ) as gzObj:
                 json.dump(
                     ans,
                     gzObj,
@@ -232,7 +237,11 @@ class ffprobeCachedDict(dict):
             print(f"Loading \"{cacheFile}\" ...")
 
         # Load the answer ...
-        with gzip.open(cacheFile, encoding = "utf-8", mode = "rt") as gzObj:
+        with gzip.open(
+            cacheFile,
+            encoding = "utf-8",
+                mode = "rt",
+        ) as gzObj:
             ans = json.load(gzObj)
 
         # Populate the dictionary (for future calls in this instance of Python) ...

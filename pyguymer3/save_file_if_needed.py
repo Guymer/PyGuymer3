@@ -65,11 +65,11 @@ def save_file_if_needed(
     # the file access mode and the encoding ...
     match fcontent:
         case bytes():
-            mode = "b"
             encoding = None
+            mode = "b"
         case str():
-            mode = "t"
             encoding = "utf-8"
+            mode = "t"
         case _:
             # Crash ...
             raise TypeError(f"\"fcontent\" is an unexpected type ({repr(type(fcontent))})") from None
@@ -80,7 +80,11 @@ def save_file_if_needed(
     # Check if the file exists ...
     if os.path.exists(fname):
         # Open the file ...
-        with open(fname, mode = f"r{mode}", encoding = encoding) as fObj:
+        with open(
+            fname,
+            encoding = encoding,
+                mode = f"r{mode}",
+        ) as fObj:
             # Check if the content is the same ...
             if fObj.read() != fcontent:
                 # Set trigger ...
@@ -105,7 +109,11 @@ def save_file_if_needed(
             print(f"INFO: Saving \"{fname}\" ...")
 
         # Open the file ...
-        with open(fname, mode = f"w{mode}", encoding = encoding) as fObj:
+        with open(
+            fname,
+            encoding = encoding,
+                mode = f"w{mode}",
+        ) as fObj:
             # Save the file ...
             fObj.write(fcontent)
 

@@ -94,7 +94,10 @@ class pillowCachedDict(dict):
             # Check if the file is compressed ...
             if self.compressed:
                 # Open compressed file ...
-                with gzip.open(fName, mode = "rb") as gzObj:
+                with gzip.open(
+                    fName,
+                    mode = "rb",
+                ) as gzObj:
                     # Open image ...
                     with PIL.Image.open(
                         gzObj,
@@ -153,7 +156,12 @@ class pillowCachedDict(dict):
                 print(f"Saving \"{cacheFile}\" to populate self[\"{key}\"] in future ...")
 
             # Save the answer ...
-            with gzip.open(cacheFile, compresslevel = 9, encoding = "utf-8", mode = "wt") as gzObj:
+            with gzip.open(
+                cacheFile,
+                compresslevel = 9,
+                     encoding = "utf-8",
+                         mode = "wt",
+            ) as gzObj:
                 json.dump(
                     ans,
                     gzObj,
@@ -167,7 +175,11 @@ class pillowCachedDict(dict):
             print(f"Loading \"{cacheFile}\" ...")
 
         # Load the answer ...
-        with gzip.open(cacheFile, encoding = "utf-8", mode = "rt") as gzObj:
+        with gzip.open(
+            cacheFile,
+            encoding = "utf-8",
+                mode = "rt",
+        ) as gzObj:
             ans = json.load(gzObj)
 
         # Populate the dictionary (for future calls in this instance of Python) ...

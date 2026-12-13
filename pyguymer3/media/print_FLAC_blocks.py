@@ -28,7 +28,10 @@ def print_FLAC_blocks(
     }
 
     # Open FLAC read-only ...
-    with open(fname, mode = "rb") as fObj:
+    with open(
+        fname,
+        mode = "rb",
+    ) as fObj:
         # Create short-hand ...
         fsize = os.path.getsize(fname)                                          # [B]
 

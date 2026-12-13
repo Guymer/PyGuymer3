@@ -107,5 +107,8 @@ def save_array_as_PNG(
     )
 
     # Write PNG ...
-    with open(fname, mode = "wb") as fObj:
+    with open(
+        fname,
+        mode = "wb",
+    ) as fObj:
         fObj.write(src)

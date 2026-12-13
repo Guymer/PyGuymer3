@@ -89,7 +89,10 @@ class exifreadCachedDict(dict):
             # Check if the file is compressed ...
             if self.compressed:
                 # Find metadata ...
-                with gzip.open(fName, mode = "rb") as gzObj:
+                with gzip.open(
+                    fName,
+                    mode = "rb",
+                ) as gzObj:
                     ans = exifread.process_file(
                         gzObj,
                             builtin_types = True,
@@ -98,7 +101,10 @@ class exifreadCachedDict(dict):
                     )
             else:
                 # Find metadata ...
-                with open(fName, mode = "rb") as fObj:
+                with open(
+                    fName,
+                    mode = "rb",
+                ) as fObj:
                     ans = exifread.process_file(
                         fObj,
                             builtin_types = True,
@@ -110,7 +116,12 @@ class exifreadCachedDict(dict):
                 print(f"Saving \"{cacheFile}\" to populate self[\"{key}\"] in future ...")
 
             # Save the answer ...
-            with gzip.open(cacheFile, compresslevel = 9, encoding = "utf-8", mode = "wt") as gzObj:
+            with gzip.open(
+                cacheFile,
+                compresslevel = 9,
+                     encoding = "utf-8",
+                         mode = "wt",
+            ) as gzObj:
                 json.dump(
                     ans,
                     gzObj,
@@ -124,7 +135,11 @@ class exifreadCachedDict(dict):
             print(f"Loading \"{cacheFile}\" ...")
 
         # Load the answer ...
-        with gzip.open(cacheFile, encoding = "utf-8", mode = "rt") as gzObj:
+        with gzip.open(
+            cacheFile,
+            encoding = "utf-8",
+                mode = "rt",
+        ) as gzObj:
             ans = json.load(gzObj)
 
         # Populate the dictionary (for future calls in this instance of Python) ...
