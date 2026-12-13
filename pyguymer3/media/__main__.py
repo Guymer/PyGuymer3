@@ -18,6 +18,7 @@ if __name__ == "__main__":
 
     # Import standard modules ...
     import argparse
+    import platform
     import shutil
     import sys
 
@@ -88,6 +89,20 @@ if __name__ == "__main__":
            type = str,
     )
     parser.add_argument(
+        "--ffmpeg-path",
+        default = shutil.which("ffmpeg7") if platform.system() == "Darwin" else shutil.which("ffmpeg"),
+           dest = "ffmpegPath",
+           help = "the path to the \"ffmpeg\" binary",
+           type = str,
+    )
+    parser.add_argument(
+        "--ffprobe-path",
+        default = shutil.which("ffprobe7") if platform.system() == "Darwin" else shutil.which("ffprobe"),
+           dest = "ffprobePath",
+           help = "the path to the \"ffprobe\" binary",
+           type = str,
+    )
+    parser.add_argument(
         "--gifsicle-path",
         default = shutil.which("gifsicle"),
            dest = "gifsiclePath",
@@ -109,10 +124,27 @@ if __name__ == "__main__":
            type = str,
     )
     parser.add_argument(
+        "--lossless",
+        action = "store_true",
+          help = "write lossless output WEBP image",
+    )
+    parser.add_argument(
         "--metaflac-path",
         default = shutil.which("metaflac"),
            dest = "metaflacPath",
            help = "the path to the \"metaflac\" binary",
+           type = str,
+    )
+    parser.add_argument(
+        "--method",
+        default = 6,
+           help = "the method used to write the output WEBP image",
+           type = int,
+    )
+    parser.add_argument(
+        "--mode",
+        default = "RGB",
+           help = "the mode of the output image",
            type = str,
     )
     parser.add_argument(
@@ -160,6 +192,37 @@ if __name__ == "__main__":
           help = "print the atoms in the first input MP4 media (\"--input-media\")",
     )
     parser.add_argument(
+        "--progressive",
+        action = "store_true",
+          help = "write progressive output JPG image",
+    )
+    parser.add_argument(
+        "--quality",
+        default = 95,
+           help = "the quality of the output JPG/WEBP image",
+           type = int,
+    )
+    parser.add_argument(
+        "--resoluton",
+        default = 300,
+           help = "the resolution of the JPGs in the output PDF (has no effect on the JPGs themselves, but the physical size of the PDF is derived from the pixel size of the JPGs)",
+           type = int,
+    )
+    parser.add_argument(
+        "--screen-width",
+        default = -1,
+           dest = "screenWidth",
+           help = "resize the input image to fit inside a screen of this width",
+           type = int,
+    )
+    parser.add_argument(
+        "--screen-height",
+        default = -1,
+           dest = "screenHeight",
+           help = "resize the input image to fit inside a screen of this height",
+           type = int,
+    )
+    parser.add_argument(
         "--timeout",
         default = 60.0,
            help = "the timeout for any requests/subprocess calls (in seconds)",
@@ -180,15 +243,15 @@ if __name__ == "__main__":
                        fps = 25.0,
               gifsiclePath = args.gifsiclePath,
               jpegtranPath = args.jpegtranPath,
-            maxImagePixels = 1073741824,
-                      mode = "RGB",
+                      mode = args.mode,
                   optimise = True,
                optipngPath = args.optipngPath,
-              screenHeight = -1,
-               screenWidth = -1,
+              screenHeight = args.screenHeight,
+               screenWidth = args.screenWidth,
                      strip = not args.dontStrip,
                    timeout = args.timeout,
         )
+        sys.exit(0)
     if args.images2mp4:
         images2mp4(
             args.inputMedia,
@@ -197,53 +260,50 @@ if __name__ == "__main__":
                        crf = -1.0,
                      debug = args.debug,
                  ensureNFC = True,
-                ffmpegPath = None,
-               ffprobePath = None,
+                ffmpegPath = args.ffmpegPath,
+               ffprobePath = args.ffprobePath,
                       form = "mp4",
                        fps = 25.0,
                      level = "ERROR",
-            maxImagePixels = 1073741824,
-               mp4filePath = None,
-                   pkgPath = None,
-                  portPath = None,
+               mp4filePath = args.mp4filePath,
                    profile = "ERROR",
-              screenHeight = -1,
-               screenWidth = -1,
+              screenHeight = args.screenHeight,
+               screenWidth = args.screenWidth,
                    timeout = args.timeout,
-                zypperPath = None,
         )
+        sys.exit(0)
     if args.images2pdf:
         images2pdf(
             args.inputMedia,
             args.outputMedia,
                     author = "My Author",
                   keywords = "My Keywords",
-            maxImagePixels = 1073741824,
-                      mode = "RGB",
+                      mode = args.mode,
                   optimise = True,
-               progressive = False,
-                   quality = 95,
-                resolution = 300,
-              screenHeight = -1,
-               screenWidth = -1,
+               progressive = args.progressive,
+                   quality = args.quality,
+                resolution = args.resoluton,
+              screenHeight = args.screenHeight,
+               screenWidth = args.screenWidth,
                    subject = "My Subject",
                      title = "My Title",
         )
+        sys.exit(0)
     if args.images2webp:
         images2webp(
             args.inputMedia,
             args.outputMedia,
                       exif = None,
                        fps = 25.0,
-                  lossless = False,
-            maxImagePixels = 1073741824,
-                    method = 6,
+                  lossless = args.lossless,
+                    method = args.method,
              minimize_size = True,
-                      mode = "RGB",
-                   quality = 100,
-              screenHeight = -1,
-               screenWidth = -1,
+                      mode = args.mode,
+                   quality = args.quality,
+              screenHeight = args.screenHeight,
+               screenWidth = args.screenWidth,
         )
+        sys.exit(0)
     if args.optimiseFlac:
         optimise_FLAC(
             args.inputMedia[0],

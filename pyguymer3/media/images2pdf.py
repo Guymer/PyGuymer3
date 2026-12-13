@@ -45,9 +45,9 @@ def images2pdf(
     quality : int, optional
         the quality of the JPGs in the output PDF
     resolution : int, optional
-        the resolution of the JPGs in the output PDF (has no effect on the JPGs,
-        but the physical size of the PDF is derived from the pixel size of the
-        JPGs)
+        the resolution of the JPGs in the output PDF (has no effect on the JPGs
+        themselves, but the physical size of the PDF is derived from the pixel
+        size of the JPGs)
     screenHeight : int, optional
         the height of the screen to downscale the input images to fit within,
         currently only implemented if "imgs" is a list of str (integers less
