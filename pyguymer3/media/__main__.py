@@ -103,6 +103,12 @@ if __name__ == "__main__":
            type = str,
     )
     parser.add_argument(
+        "--fps",
+        default = 25.0,
+           help = "the frames per second of the output GIF/MP4/WEBP media",
+           type = float,
+    )
+    parser.add_argument(
         "--gifsicle-path",
         default = shutil.which("gifsicle"),
            dest = "gifsiclePath",
@@ -240,7 +246,7 @@ if __name__ == "__main__":
                  chunksize = args.chunksize,
                      debug = args.debug,
               exiftoolPath = args.exiftoolPath,
-                       fps = 25.0,
+                       fps = args.fps,
               gifsiclePath = args.gifsiclePath,
               jpegtranPath = args.jpegtranPath,
                       mode = args.mode,
@@ -255,18 +261,13 @@ if __name__ == "__main__":
     if args.images2mp4:
         images2mp4(
             args.inputMedia,
-                  cacheDir = "~/.cache/pyguymer3",
                  chunksize = args.chunksize,
-                       crf = -1.0,
                      debug = args.debug,
                  ensureNFC = True,
                 ffmpegPath = args.ffmpegPath,
                ffprobePath = args.ffprobePath,
-                      form = "mp4",
-                       fps = 25.0,
-                     level = "ERROR",
+                       fps = args.fps,
                mp4filePath = args.mp4filePath,
-                   profile = "ERROR",
               screenHeight = args.screenHeight,
                screenWidth = args.screenWidth,
                    timeout = args.timeout,
@@ -294,7 +295,7 @@ if __name__ == "__main__":
             args.inputMedia,
             args.outputMedia,
                       exif = None,
-                       fps = 25.0,
+                       fps = args.fps,
                   lossless = args.lossless,
                     method = args.method,
              minimize_size = True,
