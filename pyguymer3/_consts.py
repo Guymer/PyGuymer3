@@ -53,4 +53,7 @@ SURFACE_AREA_OF_EARTH = math.pi * pow(RADIUS_OF_EARTH, 2)                       
 #       tells me that the minimum maximum distance which the Vincenty formula
 #       works is 19,970 km (which, looking at the associated PNG, occurs for
 #       origins on the equator).
+# NOTE: To run the script, you need to disable the "dist <= MAXIMUM_VINCENTY"
+#       assert statement in "buffer_CoordinateSequence()" so as to truly push
+#       the algorithm.
 MAXIMUM_VINCENTY = 19970.0e3                                                    # [m]
