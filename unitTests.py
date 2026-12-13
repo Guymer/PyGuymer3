@@ -116,7 +116,10 @@ class MyTestCase(unittest.TestCase):
         """
 
         # Load input data as binary and parse it as XML ...
-        with open("tests/feed.atom", mode = "rb") as fObj:
+        with open(
+            "tests/feed.atom",
+            mode = "rb",
+        ) as fObj:
             src = fObj.read()
         xmlElem = lxml.etree.XML(src)
 
@@ -459,9 +462,17 @@ class MyTestCase(unittest.TestCase):
             sparseRing = shapely.geometry.polygon.LinearRing(ring)
 
             # Load GeoJSONs ...
-            with open(f"tests/fillin/fillin{iRing:d}Euclidean.geojson", mode = "rt", encoding = "utf-8") as fObj:
+            with open(
+                f"tests/fillin/fillin{iRing:d}Euclidean.geojson",
+                encoding = "utf-8",
+                    mode = "rt",
+            ) as fObj:
                 savedRing1 = shapely.geometry.shape(geojson.load(fObj))
-            with open(f"tests/fillin/fillin{iRing:d}Geodesic.geojson", mode = "rt", encoding = "utf-8") as fObj:
+            with open(
+                f"tests/fillin/fillin{iRing:d}Geodesic.geojson",
+                encoding = "utf-8",
+                    mode = "rt",
+            ) as fObj:
                 savedRing2 = shapely.geometry.shape(geojson.load(fObj))
 
             # Fill in ring in Euclidean space ...
@@ -586,7 +597,11 @@ class MyTestCase(unittest.TestCase):
             # Loop over number of points ...
             for iPoint, npoint in enumerate(npoints):
                 # Load GeoJSON ...
-                with open(f"tests/greatCircle/greatCircle{iCoord:d}_{iPoint:d}.geojson", mode = "rt", encoding = "utf-8") as fObj:
+                with open(
+                    f"tests/greatCircle/greatCircle{iCoord:d}_{iPoint:d}.geojson",
+                    encoding = "utf-8",
+                        mode = "rt",
+                ) as fObj:
                     savedCircle = shapely.geometry.shape(geojson.load(fObj))
 
                 # Find the great circle ...
@@ -1674,9 +1689,17 @@ class MyTestCase(unittest.TestCase):
             # Check if this file is a GeoJSON file in the "tests" folder ...
             if patGeojson.fullmatch(fNameNull):
                 # Load Shapes from GeoJSON ...
-                with open(fNameNull, mode = "rt", encoding = "utf-8") as fObj:
+                with open(
+                    fNameNull,
+                    encoding = "utf-8",
+                        mode = "rt",
+                ) as fObj:
                     shapeNull = shapely.geometry.shape(geojson.load(fObj))
-                with open(fNameTest, mode = "rt", encoding = "utf-8") as fObj:
+                with open(
+                    fNameTest,
+                    encoding = "utf-8",
+                        mode = "rt",
+                ) as fObj:
                     shapeTest = shapely.geometry.shape(geojson.load(fObj))
 
                 # Tell "unittest" that we are doing sub-tests ...
@@ -1695,9 +1718,17 @@ class MyTestCase(unittest.TestCase):
             # Check if this file is a JSON file in the "tests" folder ...
             if patJson.fullmatch(fNameNull):
                 # Load data from JSON ...
-                with open(fNameNull, mode = "rt", encoding = "utf-8") as fObj:
+                with open(
+                    fNameNull,
+                    encoding = "utf-8",
+                        mode = "rt",
+                ) as fObj:
                     dataNull = json.load(fObj)
-                with open(fNameTest, mode = "rt", encoding = "utf-8") as fObj:
+                with open(
+                    fNameTest,
+                    encoding = "utf-8",
+                        mode = "rt",
+                ) as fObj:
                     dataTest = json.load(fObj)
 
                 # Tell "unittest" that we are doing sub-tests ...

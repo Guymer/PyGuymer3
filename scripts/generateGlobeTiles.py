@@ -78,7 +78,11 @@ if __name__ == "__main__":
     zName = f"{args.absPathToRepo}/scripts/globe.zip"
 
     # Load colour tables and create short-hand ...
-    with open(f"{args.absPathToRepo}/pyguymer3/data/json/colourTables.json", mode = "rt", encoding = "utf-8") as fObj:
+    with open(
+        f"{args.absPathToRepo}/pyguymer3/data/json/colourTables.json",
+        encoding = "utf-8",
+            mode = "rt",
+    ) as fObj:
         colourTables = json.load(fObj)
     turbo = numpy.array(colourTables["turbo"]).astype(numpy.uint8)
 

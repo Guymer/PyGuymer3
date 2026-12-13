@@ -197,12 +197,20 @@ if __name__ == "__main__":
     # **************************************************************************
 
     # Load data and convert to NumPy array ...
-    with open(f"{args.absPathToRepo}/tests/exampleLons.json", mode = "rt", encoding = "utf-8") as fObj:
+    with open(
+        f"{args.absPathToRepo}/tests/exampleLons.json",
+        encoding = "utf-8",
+            mode = "rt",
+    ) as fObj:
         lons = json.load(fObj)                                                  # [°]
     lons = numpy.array(lons, dtype = numpy.float64)                             # [°]
 
     # Load data and convert to NumPy array ...
-    with open(f"{args.absPathToRepo}/tests/exampleLats.json", mode = "rt", encoding = "utf-8") as fObj:
+    with open(
+        f"{args.absPathToRepo}/tests/exampleLats.json",
+        encoding = "utf-8",
+            mode = "rt",
+    ) as fObj:
         lats = json.load(fObj)                                                  # [°]
     lats = numpy.array(lats, dtype = numpy.float64)                             # [°]
 

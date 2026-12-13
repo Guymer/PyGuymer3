@@ -167,7 +167,11 @@ if __name__ == "__main__":
             print(f"  Making \"{cName}\" ...")
 
             # Open CSV ...
-            with open(cName, mode = "wt", encoding = "utf-8") as fObj:
+            with open(
+                cName,
+                encoding = "utf-8",
+                    mode = "wt",
+            ) as fObj:
                 # Write header ...
                 fObj.write("buffer distance [km],buffer Euclidean area [°2]\n")
 
