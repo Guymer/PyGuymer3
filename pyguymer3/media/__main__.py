@@ -22,10 +22,10 @@ if __name__ == "__main__":
     import sys
 
     # Import sub-functions ...
-    from .images2gif import images2gif                                          # TODO
-    from .images2mp4 import images2mp4                                          # TODO
-    from .images2pdf import images2pdf                                          # TODO
-    from .images2webp import images2webp                                        # TODO
+    from .images2gif import images2gif
+    from .images2mp4 import images2mp4
+    from .images2pdf import images2pdf
+    from .images2webp import images2webp
     from .optimise_FLAC import optimise_FLAC
     from .optimise_MP4 import optimise_MP4
     from .print_FLAC_blocks import print_FLAC_blocks
@@ -40,15 +40,73 @@ if __name__ == "__main__":
         formatter_class = argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument(
+        "--chunksize",
+        default = 1048576,
+           help = "the size of the chunks of any files which are read in (in bytes)",
+           type = int,
+    )
+    parser.add_argument(
+        "--convert-input-media-to-GIF",
+        action = "store_true",
+          dest = "image2gif",
+          help = "convert the input media (\"--input-media\") to an output GIF image (\"--output-media\")",
+    )
+    parser.add_argument(
+        "--convert-input-media-to-MP4",
+        action = "store_true",
+          dest = "images2mp4",
+          help = "convert the input media (\"--input-media\") to an output MP4 video",
+    )
+    parser.add_argument(
+        "--convert-input-media-to-PDF",
+        action = "store_true",
+          dest = "images2pdf",
+          help = "convert the input media (\"--input-media\") to an output PDF document (\"--output-media\")",
+    )
+    parser.add_argument(
+        "--convert-input-media-to-WEBP",
+        action = "store_true",
+          dest = "images2webp",
+          help = "convert the input media (\"--input-media\") to an output WEBP image (\"--output-media\")",
+    )
+    parser.add_argument(
         "--debug",
         action = "store_true",
           help = "print debug messages",
     )
     parser.add_argument(
+        "--dont-strip",
+        action = "store_true",
+          dest = "dontStrip",
+          help = "don't strip metadata from output image",
+    )
+    parser.add_argument(
+        "--exiftool-path",
+        default = shutil.which("exiftool"),
+           dest = "exiftoolPath",
+           help = "the path to the \"exiftool\" binary",
+           type = str,
+    )
+    parser.add_argument(
+        "--gifsicle-path",
+        default = shutil.which("gifsicle"),
+           dest = "gifsiclePath",
+           help = "the path to the \"gifsicle\" binary",
+           type = str,
+    )
+    parser.add_argument(
         "--input-media",
-        dest = "inputMedia",
-        help = "the input media",
-        type = str,
+         dest = "inputMedia",
+         help = "the input media",
+        nargs = "+",
+         type = str,
+    )
+    parser.add_argument(
+        "--jpegtran-path",
+        default = shutil.which("jpegtran"),
+           dest = "jpegtranPath",
+           help = "the path to the \"jpegtran\" binary",
+           type = str,
     )
     parser.add_argument(
         "--metaflac-path",
@@ -68,25 +126,38 @@ if __name__ == "__main__":
         "--optimise-input-FLAC-media",
         action = "store_true",
           dest = "optimiseFlac",
-          help = "optimise the input FLAC media (\"--input-media\") and replace it if space can be saved",
+          help = "optimise the first input FLAC media (\"--input-media\") and replace it if space can be saved",
     )
     parser.add_argument(
         "--optimise-input-MP4-media",
         action = "store_true",
           dest = "optimiseMp4",
-          help = "optimise the input MP4 media (\"--input-media\") and replace it if space can be saved",
+          help = "optimise the first input MP4 media (\"--input-media\") and replace it if space can be saved",
+    )
+    parser.add_argument(
+        "--optipng-path",
+        default = shutil.which("optipng"),
+           dest = "optipngPath",
+           help = "the path to the \"optipng\" binary",
+           type = str,
+    )
+    parser.add_argument(
+        "--output-media",
+        dest = "outputMedia",
+        help = "the output media",
+        type = str,
     )
     parser.add_argument(
         "--print-FLAC-blocks",
         action = "store_true",
           dest = "printFlacBlocks",
-          help = "print the blocks in the input FLAC media (\"--input-media\")",
+          help = "print the blocks in the first input FLAC media (\"--input-media\")",
     )
     parser.add_argument(
         "--print-MP4-atoms",
         action = "store_true",
           dest = "printMp4Atoms",
-          help = "print the atoms in the input MP4 media (\"--input-media\")",
+          help = "print the atoms in the first input MP4 media (\"--input-media\")",
     )
     parser.add_argument(
         "--timeout",
@@ -99,18 +170,92 @@ if __name__ == "__main__":
     # **************************************************************************
 
     # Check what needs to be done ...
+    if args.images2gif:
+        images2gif(
+            args.inputMedia,
+            args.outputMedia,
+                 chunksize = args.chunksize,
+                     debug = args.debug,
+              exiftoolPath = args.exiftoolPath,
+                       fps = 25.0,
+              gifsiclePath = args.gifsiclePath,
+              jpegtranPath = args.jpegtranPath,
+            maxImagePixels = 1073741824,
+                      mode = "RGB",
+                  optimise = True,
+               optipngPath = args.optipngPath,
+              screenHeight = -1,
+               screenWidth = -1,
+                     strip = not args.dontStrip,
+                   timeout = args.timeout,
+        )
+    if args.images2mp4:
+        images2mp4(
+            args.inputMedia,
+                  cacheDir = "~/.cache/pyguymer3",
+                 chunksize = args.chunksize,
+                       crf = -1.0,
+                     debug = args.debug,
+                 ensureNFC = True,
+                ffmpegPath = None,
+               ffprobePath = None,
+                      form = "mp4",
+                       fps = 25.0,
+                     level = "ERROR",
+            maxImagePixels = 1073741824,
+               mp4filePath = None,
+                   pkgPath = None,
+                  portPath = None,
+                   profile = "ERROR",
+              screenHeight = -1,
+               screenWidth = -1,
+                   timeout = args.timeout,
+                zypperPath = None,
+        )
+    if args.images2pdf:
+        images2pdf(
+            args.inputMedia,
+            args.outputMedia,
+                    author = "My Author",
+                  keywords = "My Keywords",
+            maxImagePixels = 1073741824,
+                      mode = "RGB",
+                  optimise = True,
+               progressive = False,
+                   quality = 95,
+                resolution = 300,
+              screenHeight = -1,
+               screenWidth = -1,
+                   subject = "My Subject",
+                     title = "My Title",
+        )
+    if args.images2webp:
+        images2webp(
+            args.inputMedia,
+            args.outputMedia,
+                      exif = None,
+                       fps = 25.0,
+                  lossless = False,
+            maxImagePixels = 1073741824,
+                    method = 6,
+             minimize_size = True,
+                      mode = "RGB",
+                   quality = 100,
+              screenHeight = -1,
+               screenWidth = -1,
+        )
     if args.optimiseFlac:
         optimise_FLAC(
-            args.inputMedia,
+            args.inputMedia[0],
                chunksize = args.chunksize,
                    debug = args.debug,
             metaflacPath = args.metaflacPath,
                  timeout = args.timeout,
-            )
+        )
         sys.exit(0)
     if args.optimiseMp4:
         optimise_MP4(
-            args.inputMedia,
+            args.inputMedia[0],
                   debug = args.debug,
             mp4filePath = args.mp4filePath,
                 timeout = args.timeout,
@@ -118,12 +263,12 @@ if __name__ == "__main__":
         sys.exit(0)
     if args.printFlacBlocks:
         print_FLAC_blocks(
-            args.inputMedia,
+            args.inputMedia[0],
         )
         sys.exit(0)
     if args.printMp4Atoms:
         print_MP4_atoms(
-            args.inputMedia,
+            args.inputMedia[0],
         )
         sys.exit(0)
 
