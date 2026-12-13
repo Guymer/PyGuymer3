@@ -73,7 +73,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--degree-interval",
-        default = 45,
+        default = 1,
            dest = "degInt",
            help = "the longitude/latitude interval to survey (in degrees)",
            type = int,
