@@ -79,7 +79,7 @@ if __name__ == "__main__":
         "--dont-strip",
         action = "store_true",
           dest = "dontStrip",
-          help = "don't strip metadata from output image",
+          help = "don't strip metadata from the output media",
     )
     parser.add_argument(
         "--exiftool-path",
@@ -135,6 +135,34 @@ if __name__ == "__main__":
           help = "write lossless output WEBP image",
     )
     parser.add_argument(
+        "--metadata-author",
+        default = "My Author",
+           dest = "author",
+           help = "the author of the output PDF document",
+           type = str,
+    )
+    parser.add_argument(
+        "--metadata-keywords",
+        default = "My Keywords",
+           dest = "keywords",
+           help = "the keywords of the output PDF document",
+           type = str,
+    )
+    parser.add_argument(
+        "--metadata-subject",
+        default = "My Subject",
+           dest = "subject",
+           help = "the subject of the output PDF document",
+           type = str,
+    )
+    parser.add_argument(
+        "--metadata-title",
+        default = "My Title",
+           dest = "title",
+           help = "the title of the output PDF document",
+           type = str,
+    )
+    parser.add_argument(
         "--metaflac-path",
         default = shutil.which("metaflac"),
            dest = "metaflacPath",
@@ -150,7 +178,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--mode",
         default = "RGB",
-           help = "the mode of the output image",
+           help = "the mode of the output media",
            type = str,
     )
     parser.add_argument(
@@ -277,8 +305,8 @@ if __name__ == "__main__":
         images2pdf(
             args.inputMedia,
             args.outputMedia,
-                    author = "My Author",
-                  keywords = "My Keywords",
+                    author = args.author,
+                  keywords = args.keywords,
                       mode = args.mode,
                   optimise = True,
                progressive = args.progressive,
@@ -286,8 +314,8 @@ if __name__ == "__main__":
                 resolution = args.resoluton,
               screenHeight = args.screenHeight,
                screenWidth = args.screenWidth,
-                   subject = "My Subject",
-                     title = "My Title",
+                   subject = args.subject,
+                     title = args.title,
         )
         sys.exit(0)
     if args.images2webp:
