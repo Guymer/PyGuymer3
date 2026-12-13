@@ -49,7 +49,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--convert-input-media-to-GIF",
         action = "store_true",
-          dest = "image2gif",
+          dest = "images2gif",
           help = "convert the input media (\"--input-media\") to an output GIF image (\"--output-media\")",
     )
     parser.add_argument(
