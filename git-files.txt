@@ -39042,6 +39042,7 @@ pyguymer3/f90/src/find_min_max_dist_bearing_euclideanSpace.f90
 pyguymer3/f90/src/find_min_max_dist_bearing_geodesicSpace.f90
 pyguymer3/f90/src/max_dist_euclideanSpace.f90
 pyguymer3/f90/src/max_dist_geodesicSpace.f90
+pyguymer3/f90/src/shrink_image.f90
 pyguymer3/find_instances_of_a_file.py
 pyguymer3/find_integer_divisors.py
 pyguymer3/find_program_version.py
