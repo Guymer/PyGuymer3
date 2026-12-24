@@ -22,11 +22,11 @@ SUBROUTINE shrink_image(                                                        
     INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: ny
     INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: nx
     INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: nc
-    INTEGER(kind = C_SIGNED_CHAR), DIMENSION(ny, nx, nc), INTENT(IN)            :: image
+    INTEGER(kind = C_SHORT), DIMENSION(ny, nx, nc), INTENT(IN)                  :: image
     INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: shrinkFactor
     INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: nShrunkenY
     INTEGER(kind = C_LONG_LONG), INTENT(IN)                                     :: nShrunkenX
-    INTEGER(kind = C_SIGNED_CHAR), DIMENSION(nShrunkenY, nShrunkenX, nc), INTENT(OUT) :: shrunkenImage
+    INTEGER(kind = C_SHORT), DIMENSION(nShrunkenY, nShrunkenX, nc), INTENT(OUT) :: shrunkenImage
 
     ! Declare variables ...
     INTEGER(kind = C_LONG_LONG)                                                 :: ic

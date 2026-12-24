@@ -196,14 +196,11 @@ if __name__ == "__main__":
             print(f"  Processing shrink level {shrinkLevel:,d}, which is a shrink factor of {shrinkFactor:d}×, and results in ({nShrunkenTilesX:,d} × {nShrunkenTilesY:,d}) tiles and ({nShrunkenX:,d} × {nShrunkenY:,d}) pixels ...")
 
             # Shrink NumPy array ...
-            # NOTE: FORTRAN only has signed integers. If I cast the array to
-            #       signed integers, shrink it, then cast it back to unsigned
-            #       integers then the answer is correct.
             shrunkenArr = pyguymer3.f90.funcs.shrink_image(
                           ny = ny,
                           nx = nx,
                           nc = 3,
-                       image = arr.astype(numpy.int8),
+                       image = arr.astype(numpy.uint16),
                 shrinkfactor = shrinkFactor,
                   nshrunkeny = nShrunkenY,
                   nshrunkenx = nShrunkenX,
