@@ -74,13 +74,16 @@ def saveChannelSurfaces(
     with PIL.Image.open(
         iName,
         mode = "r",
-    ) as iObj:
-        img = iObj.convert("RGB")
+    ) as iObj1:
+        with iObj1.convert("RGB") as iObj2:
+            # Convert PIL image to a NumPy array ...
+            arr = numpy.array(iObj2)
 
-    # Convert PIL image to a NumPy array and clean up ...
-    arr = numpy.array(img)
-    img.close()
-    del img
+        # Clean up ...
+        del iObj2
+
+    # Clean up ...
+    del iObj1
 
     # Check input ...
     assert arr.dtype == "uint8", f"the NumPy array is not 8-bit (\"{arr.dtype}\")"
