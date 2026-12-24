@@ -13,7 +13,8 @@ MODULE funcs
         find_min_max_dist_bearing_euclideanSpace,                               &
         find_min_max_dist_bearing_geodesicSpace,                                &
         max_dist_euclideanSpace,                                                &
-        max_dist_geodesicSpace
+        max_dist_geodesicSpace,                                                 &
+        shrink_image
 
     CONTAINS
 
@@ -29,4 +30,5 @@ MODULE funcs
     INCLUDE "src/find_min_max_dist_bearing_geodesicSpace.f90"
     INCLUDE "src/max_dist_euclideanSpace.f90"
     INCLUDE "src/max_dist_geodesicSpace.f90"
+    INCLUDE "src/shrink_image.f90"
 END MODULE funcs
