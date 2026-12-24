@@ -241,14 +241,17 @@ def add_GLOBE_and_GSHHG_tiles(
             with PIL.Image.open(
                 tName,
                 mode = "r",
-            ) as iObj:
-                mergedTile.paste(
-                    iObj.convert("RGB"),
-                    (
-                        (ix - frstUsedLon) * tileSize,
-                        (iy - frstUsedLat) * tileSize,
-                    ),
-                )
+            ) as iObj1:
+                with iObj1.convert("RGB") as iObj2:
+                    mergedTile.paste(
+                        iObj2,
+                        (
+                            (ix - frstUsedLon) * tileSize,
+                            (iy - frstUsedLat) * tileSize,
+                        ),
+                    )
+                del iObj2
+            del iObj1
 
     # Save merged tile if the user passed a file name ...
     if mergedTileName:
