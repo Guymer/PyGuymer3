@@ -76,20 +76,20 @@ if __name__ == "__main__":
     nTilesY = ny // tileSize                                                    # [#]
 
     # Define the raster datasets ...
-    rasters = {
-        "cross-blend-hypso" : "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/HYP_HR_SR_OB_DR.zip",
-               "gray-earth" : "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/GRAY_HR_SR_OB_DR.zip",
-          "natural-earth-1" : "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/NE1_HR_LC_SR_W_DR.zip",
-          "natural-earth-2" : "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/NE2_HR_LC_SR_W_DR.zip",
-            "shaded-relief" : "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/SR_HR.zip",
-    }
+    rasters = (
+        ("cross-blend-hypso", "RGB", "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/HYP_HR_SR_OB_DR.zip"  ),
+        ("gray-earth"       , "L"  , "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/GRAY_HR_SR_OB_DR.zip" ),
+        ("natural-earth-1"  , "RGB", "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/NE1_HR_LC_SR_W_DR.zip"),
+        ("natural-earth-2"  , "RGB", "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/NE2_HR_LC_SR_W_DR.zip"),
+        ("shaded-relief"    , "L"  , "https://www.naturalearthdata.com/http//www.naturalearthdata.com/download/10m/raster/SR_HR.zip"            ),
+    )
 
     # **************************************************************************
 
     # Start session ...
     with pyguymer3.start_session() as sess:
         # Loop over raster datasets ...
-        for name, url in rasters.items():
+        for name, _, url in rasters:
             # Create short-hand and skip if it exists ...
             zName = f"{args.absPathToRepo}/scripts/{name}.zip"
             if os.path.exists(zName):
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     # **************************************************************************
 
     # Loop over raster datasets ...
-    for name in rasters.keys():
+    for name, _, _ in rasters:
         # Create short-hands and skip if it exists ...
         tName = f"{args.absPathToRepo}/scripts/{name}.tif"
         zName = f"{args.absPathToRepo}/scripts/{name}.zip"
@@ -150,34 +150,54 @@ if __name__ == "__main__":
     # **************************************************************************
 
     # Loop over raster datasets ...
-    for name in rasters.keys():
+    for name, mode, _ in rasters:
         print(f"Processing \"{name}\" ...")
 
         # Create short-hand ...
         tName = f"{args.absPathToRepo}/scripts/{name}.tif"
 
+        print(f"  Loading \"{tName}\" ...")
+
         # Load image ...
         with PIL.Image.open(
             tName,
             mode = "r",
-        ) as iObj1:
-            # Convert image ...
-            with iObj1.convert("RGB") as iObj2:
-                # Convert PIL image to a NumPy array ...
-                arr = numpy.array(iObj2)
+        ) as iObj:
+            # Check PIL image ...
+            assert iObj.mode == mode, f"the PIL image is not \"{mode}\" (\"{iObj.mode}\")"
 
-            # Clean up ...
-            del iObj2
+            # Convert PIL image to a NumPy array ...
+            arr = numpy.array(iObj)
 
         # Clean up ...
-        del iObj1
+        del iObj
 
-        # Check NumPy array ...
-        assert arr.dtype == "uint8", f"the NumPy array is not 8-bit (\"{arr.dtype}\")"
-        assert arr.ndim == 3, f"the NumPy array is not 3D (\"{arr.ndim:d}\")"
-        assert arr.shape[0] == ny, f"the NumPy array is not the correct height (\"{arr.shape[0]:d}\")"
-        assert arr.shape[1] == nx, f"the NumPy array is not the correct width (\"{arr.shape[1]:d}\")"
-        assert arr.shape[2] == 3, f"the NumPy array is not the correct depth (\"{arr.shape[2]:d}\")"
+        # Match mode ...
+        match mode:
+            case "L":
+                # Check NumPy array ...
+                assert arr.dtype == "uint8", f"the NumPy array is not 8-bit (\"{arr.dtype}\")"
+                assert arr.ndim == 2, f"the NumPy array is not 2D (\"{arr.ndim:d}\")"
+                assert arr.shape[0] == ny, f"the NumPy array is not the correct height (\"{arr.shape[0]:d}\")"
+                assert arr.shape[1] == nx, f"the NumPy array is not the correct width (\"{arr.shape[1]:d}\")"
+
+                # Create short-hand ...
+                nc = 1
+
+                # Reshape NumPy array ...
+                arr = arr.reshape((ny, nx, nc))
+            case "RGB":
+                # Check NumPy array ...
+                assert arr.dtype == "uint8", f"the NumPy array is not 8-bit (\"{arr.dtype}\")"
+                assert arr.ndim == 3, f"the NumPy array is not 3D (\"{arr.ndim:d}\")"
+                assert arr.shape[0] == ny, f"the NumPy array is not the correct height (\"{arr.shape[0]:d}\")"
+                assert arr.shape[1] == nx, f"the NumPy array is not the correct width (\"{arr.shape[1]:d}\")"
+                assert arr.shape[2] == 3, f"the NumPy array is not the correct depth (\"{arr.shape[2]:d}\")"
+
+                # Create short-hand ...
+                nc = 3
+            case _:
+                raise Exception(f"unrecognised mode (\"{repr(mode)}\")") from None
 
         # Start ~infinite loop ...
         for shrinkLevel in range(1, 100):
@@ -199,7 +219,7 @@ if __name__ == "__main__":
             shrunkenArr = pyguymer3.f90.funcs.shrink_image(
                           ny = ny,
                           nx = nx,
-                          nc = 3,
+                          nc = nc,
                        image = arr.astype(numpy.uint16),
                 shrinkfactor = shrinkFactor,
                   nshrunkeny = nShrunkenY,
@@ -211,7 +231,7 @@ if __name__ == "__main__":
             assert shrunkenArr.ndim == 3, f"the NumPy array is not 3D (\"{shrunkenArr.ndim:d}\")"
             assert shrunkenArr.shape[0] == nShrunkenY, f"the NumPy array is not the correct height (\"{shrunkenArr.shape[0]:d}\")"
             assert shrunkenArr.shape[1] == nShrunkenX, f"the NumPy array is not the correct width (\"{shrunkenArr.shape[1]:d}\")"
-            assert shrunkenArr.shape[2] == 3, f"the NumPy array is not the correct depth (\"{shrunkenArr.shape[2]:d}\")"
+            assert shrunkenArr.shape[2] == nc, f"the NumPy array is not the correct depth (\"{shrunkenArr.shape[2]:d}\")"
 
             # Create a pool of workers ...
             with multiprocessing.Pool(args.nChild) as pObj:
