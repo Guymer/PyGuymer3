@@ -655,9 +655,9 @@ if __name__ == "__main__":
                     # NOTE: The progress string needs padding with extra spaces
                     #       so that the line is fully overwritten when it
                     #       inevitably gets shorter (as the remaining time gets
-                    #       shorter). Assume that the longest it will ever be
-                    #       is "???.???% (~??h ??m ??.?s still to go)" (which is
-                    #       37 characters).
+                    #       shorter). Assume that the longest it will ever be is
+                    #       "???.???% (~??h ??m ??.?s still to go)" (which is 37
+                    #       characters).
                     fraction = float(iResult + 1) / float(nResults)
                     durationSoFar = pyguymer3.now() - start
                     totalDuration = durationSoFar / fraction
