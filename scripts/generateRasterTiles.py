@@ -25,6 +25,7 @@ if __name__ == "__main__":
     # Import my modules ...
     try:
         import pyguymer3
+        import pyguymer3.f90
         import pyguymer3.image
     except:
         raise Exception("\"pyguymer3\" is not installed; run \"pip install --user PyGuymer3\"") from None
@@ -159,30 +160,61 @@ if __name__ == "__main__":
         with PIL.Image.open(
             tName,
             mode = "r",
-        ) as iObj:
-            img = iObj.convert("RGB")
+        ) as iObj1:
+            # Convert image ...
+            with iObj1.convert("RGB") as iObj2:
+                # Convert PIL image to a NumPy array ...
+                arr = numpy.array(iObj2)
 
-        # **********************************************************************
+            # Clean up ...
+            del iObj2
+
+        # Clean up ...
+        del iObj1
+
+        # Check NumPy array ...
+        assert arr.dtype == "uint8", f"the NumPy array is not 8-bit (\"{arr.dtype}\")"
+        assert arr.ndim == 3, f"the NumPy array is not 3D (\"{arr.ndim:d}\")"
+        assert arr.shape[0] == ny, f"the NumPy array is not the correct height (\"{arr.shape[0]:d}\")"
+        assert arr.shape[1] == nx, f"the NumPy array is not the correct width (\"{arr.shape[1]:d}\")"
+        assert arr.shape[2] == 3, f"the NumPy array is not the correct depth (\"{arr.shape[2]:d}\")"
 
         # Start ~infinite loop ...
         for shrinkLevel in range(1, 100):
             # Create short-hands and stop looping if this shrink level is too
             # small ...
-            shrinkFactor = pow(2, shrinkLevel)
+            shrinkFactor = pow(2, shrinkLevel)                                  # [×]
             if nTilesX % shrinkFactor != 0 or nTilesY % shrinkFactor != 0:
                 break
             nShrunkenTilesX = nTilesX // shrinkFactor                           # [#]
             nShrunkenTilesY = nTilesY // shrinkFactor                           # [#]
             if nShrunkenTilesX == 0 or nShrunkenTilesY == 0:
                 break
+            nShrunkenX = nx // shrinkFactor                                     # [#]
+            nShrunkenY = ny // shrinkFactor                                     # [#]
 
-            print(f"  Processing shrink level {shrinkLevel:,d}, which is a shrink factor of {shrinkFactor:d}×, and results in ({nShrunkenTilesX:,d} × {nShrunkenTilesY:,d}) tiles and ({nx // shrinkFactor:,d} × {ny // shrinkFactor:,d}) pixels ...")
+            print(f"  Processing shrink level {shrinkLevel:,d}, which is a shrink factor of {shrinkFactor:d}×, and results in ({nShrunkenTilesX:,d} × {nShrunkenTilesY:,d}) tiles and ({nShrunkenX:,d} × {nShrunkenY:,d}) pixels ...")
 
-            # Shrink image and convert to NumPy array ...
-            shrunkenImg = img.reduce(shrinkFactor)
-            shrunkenArr = numpy.array(shrunkenImg)
-            shrunkenImg.close()
-            del shrunkenImg
+            # Shrink NumPy array ...
+            # NOTE: FORTRAN only has signed integers. If I cast the array to
+            #       signed integers, shrink it, then cast it back to unsigned
+            #       integers then the answer is correct.
+            shrunkenArr = pyguymer3.f90.funcs.shrink_image(
+                          ny = ny,
+                          nx = nx,
+                          nc = 3,
+                       image = arr.astype(numpy.int8),
+                shrinkfactor = shrinkFactor,
+                  nshrunkeny = nShrunkenY,
+                  nshrunkenx = nShrunkenX,
+            ).astype(numpy.uint8)
+
+            # Check shrunken NumPy array ...
+            assert shrunkenArr.dtype == "uint8", f"the NumPy array is not 8-bit (\"{shrunkenArr.dtype}\")"
+            assert shrunkenArr.ndim == 3, f"the NumPy array is not 3D (\"{shrunkenArr.ndim:d}\")"
+            assert shrunkenArr.shape[0] == nShrunkenY, f"the NumPy array is not the correct height (\"{shrunkenArr.shape[0]:d}\")"
+            assert shrunkenArr.shape[1] == nShrunkenX, f"the NumPy array is not the correct width (\"{shrunkenArr.shape[1]:d}\")"
+            assert shrunkenArr.shape[2] == 3, f"the NumPy array is not the correct depth (\"{shrunkenArr.shape[2]:d}\")"
 
             # Create a pool of workers ...
             with multiprocessing.Pool(args.nChild) as pObj:
@@ -235,9 +267,9 @@ if __name__ == "__main__":
                     # NOTE: The progress string needs padding with extra spaces
                     #       so that the line is fully overwritten when it
                     #       inevitably gets shorter (as the remaining time gets
-                    #       shorter). Assume that the longest it will ever be
-                    #       is "???.???% (~??h ??m ??.?s still to go)" (which is
-                    #       37 characters).
+                    #       shorter). Assume that the longest it will ever be is
+                    #       "???.???% (~??h ??m ??.?s still to go)" (which is 37
+                    #       characters).
                     fraction = float(iResult + 1) / float(nResults)
                     durationSoFar = pyguymer3.now() - start
                     totalDuration = durationSoFar / fraction
@@ -269,9 +301,6 @@ if __name__ == "__main__":
         # **********************************************************************
 
         print(f"  Processing original size and results in ({nTilesX:,d} × {nTilesY:,d}) tiles and ({nx:,d} × {ny:,d}) pixels ...")
-
-        # Convert image to NumPy array ...
-        arr = numpy.array(img)
 
         # Create a pool of workers ...
         with multiprocessing.Pool(args.nChild) as pObj:
@@ -354,9 +383,3 @@ if __name__ == "__main__":
 
         # Clean up ..
         del arr
-
-        # **********************************************************************
-
-        # Clean up ..
-        img.close()
-        del img
