@@ -3,8 +3,6 @@ MODULE funcs
 
     PRIVATE
 
-    PUBLIC
-
     PUBLIC add,                                                                 &
         buffer_point_crudely,                                                   &
         buffer_points_crudely,                                                  &
