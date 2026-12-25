@@ -72,7 +72,13 @@ def optimise_FLAC(
 
         # Find the two hashes and don't replace the original if the new one is
         # the same ...
-        if sha512(fname1, chunksize = chunksize) == sha512(fname2, chunksize = chunksize):
+        if sha512(
+            fname1,
+            chunksize = chunksize,
+        ) == sha512(
+            fname2,
+            chunksize = chunksize,
+        ):
             if debug:
                 print(f"INFO: Skipping because \"{fname2}\" is the same as \"{fname1}\"")
             return
