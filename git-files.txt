@@ -39018,6 +39018,7 @@ pyguymer3/data/png/raster/18x9/shaded-relief/x=9/y=5.png
 pyguymer3/data/png/raster/18x9/shaded-relief/x=9/y=6.png
 pyguymer3/data/png/raster/18x9/shaded-relief/x=9/y=7.png
 pyguymer3/data/png/raster/18x9/shaded-relief/x=9/y=8.png
+pyguymer3/data/png/raster/README.md
 pyguymer3/data/png/README.md
 pyguymer3/data/README.md
 pyguymer3/download_file.py
