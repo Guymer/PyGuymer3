@@ -23,6 +23,7 @@ def create_map_of_points(
               fillColor = (255.0 / 255.0,   0.0 / 255.0,   0.0 / 255.0),
                   floor = False,
            gifsiclePath = None,
+           globalExtent = False,
              globeScale = "32km",
           gridlines_int = None,
     gridlines_linecolor = "black",
@@ -120,6 +121,9 @@ def create_map_of_points(
     gifsiclePath : None or str, optional
         the path to the "gifsicle" binary (if not provided then Python will
         attempt to find the binary itself)
+    globalExtent : bool, optional
+        whether to override the calculation of the extent of the points and just
+        make the image of global extent
     globeScale : str, optional
         the scale of the Polygons of elevation from the GLOBE [4]_ dataset
     gridlines_int : int, optional
@@ -387,7 +391,7 @@ def create_map_of_points(
 
     # Check if the points are so widely spread that the map has to have global
     # extent to show them all ...
-    if maxDistQuick > 90.0:
+    if globalExtent or maxDistQuick > 90.0:
         # Create short-hands ...
         fov = copy.copy(EARTH)
         midLat = 0.0                                                            # [°]
@@ -724,7 +728,7 @@ def create_map_of_points(
         case "OSM":
             # Check if the points are so widely spread that the map has to have
             # global extent to show them all ...
-            if maxDistQuick > 90.0:
+            if globalExtent or maxDistQuick > 90.0:
                 # Calculate the resolution depending on the half-width, or
                 # the half-height, of the figure and the size of Earth ...
                 res = min(
